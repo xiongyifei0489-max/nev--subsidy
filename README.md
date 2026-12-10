@@ -1,6 +1,6 @@
 # Subsidy Withdrawal and R&D in China's Electric-Vehicle Supply Chain
 
-**Yifei Xiong** · IESR, Jinan University · [paper](paper.pdf)
+**Yifei Xiong** · IESR, Jinan University · [paper](nev_subsidy_rd_paper.pdf)
 
 China cut NEV purchase subsidies by ~50% in 2019 and abolished them in 2022. Does withdrawal reduce R&D (liquidity channel) or force it up (competition-escape channel)?
 
@@ -24,13 +24,13 @@ Event study (base 2018): +0.070 in 2017, then −0.100, −0.118, −0.147, −0
 
 ```bash
 pip install pandas numpy "statsmodels>=0.15"
-python3 code.py
+python3 python_replication.py
 ```
 
-Every coefficient above is printed by `code.py` from `data.csv`; nothing is hard-coded. Data are public disclosures pulled from the East Money database via `akshare`; the NEV revenue share is hand-coded to the nearest 10 percentage points and is the main measurement judgement in the project.
+Every coefficient above is printed by `python_replication.py` from `firm_year_panel.csv`; nothing is hard-coded. Data are public disclosures pulled from the East Money database via `akshare`; the NEV revenue share is hand-coded to the nearest 10 percentage points and is the main measurement judgement in the project.
 
 ## Stata
 
-`code.do` replicates `code.py` end to end (PCA, clustered FE regressions, event study, and a
+`stata_replication.do` replicates `python_replication.py` end to end (PCA, clustered FE regressions, event study, and a
 hand-written wild cluster bootstrap) with no `ssc install` dependencies. Output goes to
-`code_stata.log`. Nothing is hard-coded: every coefficient is estimated.
+`stata_replication.log`. Nothing is hard-coded: every coefficient is estimated.

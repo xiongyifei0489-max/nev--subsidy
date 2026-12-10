@@ -1,9 +1,9 @@
 """Subsidy withdrawal and R&D in China's NEV supply chain, 2017-2022.
-Run: python3 code.py      (requires pandas, numpy, statsmodels>=0.15)
-Input: data.csv (30 firms x 6 years). All numbers printed below appear in paper.pdf."""
+Run: python3 python_replication.py      (requires pandas, numpy, statsmodels>=0.15)
+Input: firm_year_panel.csv (30 firms x 6 years). All numbers printed below appear in nev_subsidy_rd_paper.pdf."""
 import pandas as pd, numpy as np, statsmodels.formula.api as smf
 
-d = pd.read_csv("data.csv", dtype={"code": str})
+d = pd.read_csv("firm_year_panel.csv", dtype={"code": str})
 d["lnratio"] = np.log(d.rd / d.rev)
 d["rd_ta"] = d.rd / d.ta
 d["post"] = (d.year >= 2019).astype(int)

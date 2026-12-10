@@ -1,15 +1,15 @@
 *==============================================================
 * Subsidy withdrawal and R&D in China's NEV supply chain
-* Stata replication of code.py -- Stata 15+, no external packages
-* Input: data.csv (30 firms x 2017-2022). Output: code_stata.log
+* Stata replication of python_replication.py -- Stata 15+, no external packages
+* Input: firm_year_panel.csv (30 firms x 2017-2022). Output: stata_replication.log
 *==============================================================
 clear all
 set more off
 set seed 2026
 capture log close
-log using code_stata.log, replace text
+log using stata_replication.log, replace text
 
-import delimited "data.csv", clear encoding("utf-8") varnames(1)
+import delimited "firm_year_panel.csv", clear encoding("utf-8") varnames(1)
 capture confirm string variable code
 if _rc == 0 {
     destring code, replace force        // "002594" -> 2594
